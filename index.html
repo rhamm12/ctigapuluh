@@ -226,7 +226,7 @@
                         --:--:-- WIB
                     </div>
                     <div class="mt-1 flex items-center justify-center gap-1.5">
-                        <span class="text-[11px] text-stone-500 dark:text-stone-400">Batas setor 23:00 WIB</span>
+                        <span class="text-[11px] text-stone-500 dark:text-stone-400">Batas setor 23:59 WIB</span>
                         <span id="lock-badge" class="hidden px-1.5 py-0.5 rounded bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 font-semibold text-[10px]">TERKUNCI</span>
                     </div>
                 </div>
@@ -262,7 +262,7 @@
     <div class="relative z-20 bg-amber-300 dark:bg-amber-500/90 text-stone-900 text-sm sm:text-base font-medium py-3 border-b-2 border-amber-400/80 dark:border-amber-600">
         <div class="marquee-wrap max-w-5xl mx-auto px-4">
             <span id="running-text-content" class="marquee-text">
-                Pengingat C30HM by PABOBA: Batas setor laporan harian pukul 23:00 WIB. Jika terlewat maka wajib menjalankan iqab (maksimal 3 kali, lebih dari 3 kali dinyatakan gugur). Semoga Allah mudahkan istiqamah kita semua.
+                Pengingat C30HM by PABOBA: Baca minimal 5 halaman per hari. Batas setor laporan harian pukul 23:59 WIB. Jika terlewat maka wajib menjalankan iqab (maksimal 3 kali, lebih dari 3 kali dinyatakan gugur). Semoga Allah mudahkan istiqamah kita semua.
             </span>
         </div>
     </div>
@@ -319,11 +319,11 @@
                 <ul class="space-y-3 text-sm text-stone-700 dark:text-stone-300">
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-400/20 text-amber-800 dark:text-amber-300 flex items-center justify-center text-xs font-bold shrink-0">1</span>
-                        <span><strong>Setor Setiap Hari:</strong> Baca minimal sesuai target, lalu isi form laporan di menu <strong>Peserta</strong> (pilih jalur Ikhwan atau Akhwat).</span>
+                        <span><strong>Baca Minimal 5 Halaman:</strong> Setiap peserta wajib membaca minimal <strong>5 halaman</strong> per hari, lalu isi form laporan di menu <strong>Peserta</strong> (pilih jalur Ikhwan atau Akhwat).</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-400/20 text-amber-800 dark:text-amber-300 flex items-center justify-center text-xs font-bold shrink-0">2</span>
-                        <span><strong>Batas Waktu 23:00 WIB:</strong> Lewat pukul 23:00 WIB, form otomatis terkunci sesuai waktu WIB.</span>
+                        <span><strong>Batas Waktu 23:59 WIB:</strong> Lewat pukul 23:59 WIB, form otomatis terkunci sesuai waktu WIB.</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-400/20 text-amber-800 dark:text-amber-300 flex items-center justify-center text-xs font-bold shrink-0">3</span>
@@ -332,7 +332,7 @@
                 </ul>
                 <div class="mt-5 pt-4 border-t border-amber-100 dark:border-stone-800 flex justify-end">
                     <button type="button" onclick="navigateTo('peserta')" class="btn-press px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-stone-900 text-xs font-semibold">
-                        Lanjut Setor Laporan
+                        Mulai Setor Bacaan
                     </button>
                 </div>
             </div>
@@ -356,9 +356,9 @@
                 </div>
             </div>
 
-            <!-- Peringatan Kunci 23:00 WIB -->
+            <!-- Peringatan Kunci 23:59 WIB -->
             <div id="lock-warning" class="hidden p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-sm text-red-800 dark:text-red-200">
-                Waktu sudah melewati <strong>23:00 WIB</strong>. Form laporan hari ini sudah terkunci otomatis. Silakan hubungi PJ atau cek menu <strong>Pantau Iqab</strong>.
+                Waktu sudah melewati <strong>23:59 WIB</strong>. Form laporan hari ini sudah terkunci otomatis. Silakan hubungi PJ atau cek menu <strong>Pantau Iqab</strong>.
             </div>
 
             <!-- Form Setor Laporan -->
@@ -387,42 +387,46 @@
                                 class="w-full px-3.5 py-3 sm:py-2.5 text-base sm:text-sm bg-amber-50/40 dark:bg-stone-800 border border-amber-200 dark:border-stone-700 rounded-lg focus:outline-none focus:border-amber-400">
                         </div>
                         <div>
-                            <label for="pages-preset" class="block text-xs font-semibold mb-1.5">Jumlah Halaman</label>
+                            <label for="pages-preset" class="block text-xs font-semibold mb-1.5">Jumlah Halaman (Min. 5)</label>
                             <select id="pages-preset" onchange="handlePagesPreset(this.value)"
                                 class="w-full px-3 py-3 sm:py-2.5 text-base sm:text-sm bg-amber-50/40 dark:bg-stone-800 border border-amber-200 dark:border-stone-700 rounded-lg focus:outline-none focus:border-amber-400">
-                                <option value="5">5 halaman</option>
-                                <option value="10" selected>10 halaman</option>
+                                <option value="5" selected>5 halaman</option>
+                                <option value="10">10 halaman</option>
                                 <option value="15">15 halaman</option>
                                 <option value="20">20 halaman</option>
                                 <option value="custom">Lainnya (input sendiri)</option>
                             </select>
-                            <input type="number" id="pages-read" min="1" value="10" placeholder="Masukkan jumlah halaman"
+                            <input type="number" id="pages-read" min="5" value="5" placeholder="Minimal 5 halaman"
                                 class="hidden mt-2 w-full px-3 py-3 sm:py-2 text-base sm:text-sm bg-amber-50/40 dark:bg-stone-800 border border-amber-200 dark:border-stone-700 rounded-lg focus:outline-none focus:border-amber-400">
                         </div>
                     </div>
 
                     <!-- Field Tambahan (Disamakan untuk Ikhwan & Akhwat) -->
                     <div id="dynamic-extra-fields" class="p-4 rounded-xl bg-amber-50/50 dark:bg-stone-800/60 border border-amber-200/70 dark:border-stone-700 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
+                        <div class="relative" id="wrap-reading-time">
                             <label for="reading-time-input" class="block text-xs font-semibold mb-1.5">Waktu Baca Utama <span class="font-normal text-stone-500">(opsional)</span></label>
-                            <input id="reading-time-input" list="reading-time-list" placeholder="Cari atau pilih waktu baca..."
+                            <input id="reading-time-input" type="text" autocomplete="off" placeholder="Cari atau pilih waktu baca..."
+                                onfocus="openCustomDropdown('reading-time')"
+                                oninput="filterCustomDropdown('reading-time', this.value)"
                                 class="w-full px-3 py-3 sm:py-2 text-base sm:text-sm bg-white dark:bg-stone-900 border border-amber-200 dark:border-stone-700 rounded-lg focus:outline-none focus:border-amber-400">
-                            <datalist id="reading-time-list">
-                                <option value="Ba'da Subuh"></option>
-                                <option value="Siang / Istirahat"></option>
-                                <option value="Ba'da Maghrib"></option>
-                                <option value="Malam"></option>
-                            </datalist>
+                            <ul id="reading-time-menu" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-48 overflow-y-auto bg-white dark:bg-stone-900 border border-amber-200 dark:border-stone-700 rounded-lg shadow-lg divide-y divide-amber-100/70 dark:divide-stone-800">
+                                <li onclick="selectCustomOption('reading-time', 'Ba\'da Subuh')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Ba'da Subuh</li>
+                                <li onclick="selectCustomOption('reading-time', 'Siang / Istirahat')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Siang / Istirahat</li>
+                                <li onclick="selectCustomOption('reading-time', 'Ba\'da Maghrib')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Ba'da Maghrib</li>
+                                <li onclick="selectCustomOption('reading-time', 'Malam')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Malam</li>
+                            </ul>
                         </div>
-                        <div>
+                        <div class="relative" id="wrap-reading-media">
                             <label for="reading-media-input" class="block text-xs font-semibold mb-1.5">Media Baca <span class="font-normal text-stone-500">(opsional)</span></label>
-                            <input id="reading-media-input" list="reading-media-list" placeholder="Cari atau pilih media baca..."
+                            <input id="reading-media-input" type="text" autocomplete="off" placeholder="Cari atau pilih media baca..."
+                                onfocus="openCustomDropdown('reading-media')"
+                                oninput="filterCustomDropdown('reading-media', this.value)"
                                 class="w-full px-3 py-3 sm:py-2 text-base sm:text-sm bg-white dark:bg-stone-900 border border-amber-200 dark:border-stone-700 rounded-lg focus:outline-none focus:border-amber-400">
-                            <datalist id="reading-media-list">
-                                <option value="Buku fisik"></option>
-                                <option value="E-book / PDF"></option>
-                                <option value="Catatan ringkasan"></option>
-                            </datalist>
+                            <ul id="reading-media-menu" class="hidden absolute left-0 right-0 top-full mt-1 z-40 max-h-48 overflow-y-auto bg-white dark:bg-stone-900 border border-amber-200 dark:border-stone-700 rounded-lg shadow-lg divide-y divide-amber-100/70 dark:divide-stone-800">
+                                <li onclick="selectCustomOption('reading-media', 'Buku fisik')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Buku fisik</li>
+                                <li onclick="selectCustomOption('reading-media', 'E-book / PDF')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">E-book / PDF</li>
+                                <li onclick="selectCustomOption('reading-media', 'Catatan ringkasan')" class="px-3.5 py-2.5 text-sm cursor-pointer hover:bg-amber-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100">Catatan ringkasan</li>
+                            </ul>
                         </div>
                     </div>
 
@@ -552,22 +556,23 @@
                         <div>
                             <h2 class="text-base font-bold">Pendeteksi Tidak Laporan & Status Iqab</h2>
                             <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
-                                Peserta yang belum setor lewat 23:00 WIB otomatis dicatat harus menjalankan iqab. Batas maksimal <strong>3 kali</strong>, lewat dari 3 kali dinyatakan <strong>Gugur</strong>.
+                                Peserta yang belum setor lewat 23:59 WIB otomatis dicatat harus menjalankan iqab. Batas maksimal <strong>3 kali</strong>, lewat dari 3 kali dinyatakan <strong>Gugur</strong>.
                             </p>
                         </div>
                         <button type="button" onclick="exportPdfReport()" class="btn-press shrink-0 px-4 py-2 rounded-lg bg-stone-900 dark:bg-amber-400 text-white dark:text-stone-900 text-xs font-semibold">
                             Ekspor PDF Rekapan
                         </button>
                     </div>
+
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[540px] text-sm">
+                        <table class="w-full text-sm text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-amber-100 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
-                                    <th class="py-2.5 pr-3">Nama Peserta</th>
-                                    <th class="py-2.5 px-3">Grup</th>
-                                    <th class="py-2.5 px-3">Jumlah Alfa / Iqab</th>
-                                    <th class="py-2.5 px-3">Status</th>
-                                    <th class="py-2.5 pl-3">Aksi PJ</th>
+                                <tr class="border-b border-amber-200/80 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
+                                    <th class="py-2.5 pr-3 font-semibold">Nama Peserta</th>
+                                    <th class="py-2.5 px-3 font-semibold">Grup</th>
+                                    <th class="py-2.5 px-3 font-semibold">Alfa / Iqab</th>
+                                    <th class="py-2.5 px-3 font-semibold">Status</th>
+                                    <th class="py-2.5 pl-3 font-semibold">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="iqab-tbody" class="divide-y divide-amber-100 dark:divide-stone-800"></tbody>
@@ -578,8 +583,61 @@
         </section>
     </main>
 
-    <footer class="border-t border-amber-200/70 dark:border-stone-800 py-5 mt-8 text-center text-xs text-stone-500 dark:text-stone-400 px-4">
-        C30HM by PABOBA &middot; <span class="font-arabic text-base" dir="rtl">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span> ("Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan." — QS. Al-‘Alaq: 1)
+    <footer class="relative z-10 mt-12 border-t border-amber-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm items-start">
+                <!-- Brand -->
+                <div class="space-y-2">
+                    <h3 class="font-bold text-stone-900 dark:text-amber-200 tracking-tight">C30HM by PABOBA</h3>
+                    <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed max-w-sm">
+                        Platform laporan baca harian komunitas Challenge 30 Hari Membaca. Baca minimal 5 halaman setiap hari, setor sebelum 23:59 WIB.
+                    </p>
+                </div>
+
+                <!-- Tautan & Kontak Resmi -->
+                <div class="space-y-2.5 sm:justify-self-end">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-amber-200">Hubungi &amp; Ikuti Kami</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>
+                            <a href="https://instagram.com/30harimembaca" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-300 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <span>Instagram: <span class="font-semibold">@30harimembaca</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/62895369490875" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-300 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                                <span>WA Admin: <span class="font-semibold">+62 895-3694-90875</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://30hm.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-stone-700 dark:text-stone-300 hover:text-amber-600 dark:hover:text-amber-300 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                                <span>Website: <span class="font-semibold">30hm.vercel.app</span></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
+                <span>&copy; 2026 C30HM by PABOBA. All rights reserved.</span>
+                <span>Tetap istiqamah &amp; selamat membaca.</span>
+            </div>
+        </div>
     </footer>
 
     <script>
@@ -729,8 +787,8 @@
             const isMorningDuaTime = totalMinutes >= (6 * 60) && totalMinutes <= (7 * 60 + 30);
             const morningCard = document.getElementById('morning-dua-card');
             if (morningCard) morningCard.classList.toggle('hidden', !isMorningDuaTime);
-
-            const isLocked = wibHour >= 23;
+            // Penguncian otomatis lewat pukul 23:59 WIB (tepat 23:59:59)
+            const isLocked = (wibHour > 23) || (wibHour === 23 && wibMinute > 59);
             document.getElementById('lock-badge').classList.toggle('hidden', !isLocked);
             document.getElementById('lock-warning').classList.toggle('hidden', !isLocked);
             document.getElementById('submit-btn').disabled = isLocked;
@@ -858,6 +916,52 @@
         function renderExtraFields() {
             // Isian waktu baca dan media baca sudah disetarakan untuk Ikhwan & Akhwat langsung di HTML
         }
+
+        // Kontrol dropdown kustom agar posisinya selalu menempel tepat di bawah input (aman di mobile)
+        function openCustomDropdown(prefix) {
+            ['reading-time', 'reading-media'].forEach(p => {
+                const menu = document.getElementById(`${p}-menu`);
+                if (!menu) return;
+                if (p === prefix) {
+                    menu.classList.remove('hidden');
+                    filterCustomDropdown(p, document.getElementById(`${p}-input`).value);
+                } else {
+                    menu.classList.add('hidden');
+                }
+            });
+        }
+
+        function filterCustomDropdown(prefix, query) {
+            const menu = document.getElementById(`${prefix}-menu`);
+            if (!menu) return;
+            const q = (query || '').toLowerCase().trim();
+            const items = menu.querySelectorAll('li');
+            let visibleCount = 0;
+            items.forEach(li => {
+                const match = !q || li.textContent.toLowerCase().includes(q);
+                li.classList.toggle('hidden', !match);
+                if (match) visibleCount++;
+            });
+            menu.classList.toggle('hidden', visibleCount === 0);
+        }
+
+        function selectCustomOption(prefix, value) {
+            const input = document.getElementById(`${prefix}-input`);
+            const menu = document.getElementById(`${prefix}-menu`);
+            if (input) input.value = value;
+            if (menu) menu.classList.add('hidden');
+        }
+
+        // Tutup dropdown saat klik/sentuh di luar area input
+        document.addEventListener('click', (e) => {
+            ['reading-time', 'reading-media'].forEach(p => {
+                const wrap = document.getElementById(`wrap-${p}`);
+                const menu = document.getElementById(`${p}-menu`);
+                if (wrap && menu && !wrap.contains(e.target)) {
+                    menu.classList.add('hidden');
+                }
+            });
+        });
 
         function renderHistory() {
             const list = document.getElementById('history-list');
