@@ -583,6 +583,20 @@
                             <img id="pj-signature-preview" src="" alt="Preview TTD PJ" class="h-14 w-auto object-contain bg-white rounded border border-stone-200 px-2 py-1">
                             <span class="text-xs text-stone-600 dark:text-stone-300">TTD siap ditampilkan di hasil Ekspor PDF Rekapan.</span>
                         </div>
+                        <div class="sm:col-span-3 p-3 rounded-xl bg-amber-50/40 dark:bg-stone-800/50 border border-amber-200/70 dark:border-stone-700 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-xs font-semibold text-stone-700 dark:text-stone-200">Atau gambar TTD langsung di sini:</p>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="clearSignatureCanvas()" class="btn-press px-3 py-1 rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 text-[11px] font-medium text-stone-700 dark:text-stone-300">
+                                        Hapus Goresan
+                                    </button>
+                                    <button type="button" onclick="saveSignatureCanvas()" class="btn-press px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-500 text-stone-900 text-[11px] font-semibold">
+                                        Pakai TTD Ini
+                                    </button>
+                                </div>
+                            </div>
+                            <canvas id="pj-signature-canvas" width="560" height="140" class="w-full h-32 bg-white rounded-lg border border-dashed border-amber-300 cursor-crosshair touch-none"></canvas>
+                        </div>
                         <div class="sm:col-span-3">
                             <button type="submit" class="btn-press px-5 py-2.5 rounded-lg bg-stone-900 dark:bg-amber-400 text-white dark:text-stone-900 text-xs font-semibold">
                                 Simpan Pengaturan Batch
@@ -1386,18 +1400,6 @@
             }
         }
 
-        function resetIqab(id) {
-            const m = members.find(x => x.id === id);
-            if (!m) return;
-            m.iqabCount = 0;
-            m.iqabStart = null;
-            m.iqabDue = null;
-            renderIqabTable();
-            if (sb && typeof id === 'string') {
-                sb.rpc('reset_iqab', { p_member_id: id }).catch(() => {});
-            }
-        }
-
         function showPjAuthPopup(isSuccess, title, message) {
             const icon = document.getElementById('pj-auth-icon');
             document.getElementById('pj-auth-title').textContent = title;
@@ -1619,6 +1621,75 @@
             document.getElementById('pj-signature-preview').src = '';
             document.getElementById('pj-signature-preview-wrap').classList.add('hidden');
             document.getElementById('pj-signature-clear').classList.add('hidden');
+            clearSignatureCanvas();
+        }
+
+        // Canvas TTD Langsung PJ (Mouse & Sentuh)
+        let isDrawingSig = false;
+        let hasSigStroke = false;
+        function initSignatureCanvas() {
+            const canvas = document.getElementById('pj-signature-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#1c1917';
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+            };
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                isDrawingSig = true;
+                hasSigStroke = true;
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            };
+            const moveDraw = (e) => {
+                if (!isDrawingSig) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            };
+            const endDraw = () => {
+                isDrawingSig = false;
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function clearSignatureCanvas() {
+            const canvas = document.getElementById('pj-signature-canvas');
+            if (!canvas) return;
+            canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+            hasSigStroke = false;
+        }
+
+        function saveSignatureCanvas() {
+            const canvas = document.getElementById('pj-signature-canvas');
+            if (!canvas || !hasSigStroke) {
+                showToast('Silakan goreskan tanda tangan terlebih dahulu ya.', true);
+                return;
+            }
+            pjSignatureDataUrl = canvas.toDataURL('image/png');
+            document.getElementById('pj-signature-preview').src = pjSignatureDataUrl;
+            document.getElementById('pj-signature-preview-wrap').classList.remove('hidden');
+            document.getElementById('pj-signature-clear').classList.remove('hidden');
+            showToast('Tanda tangan PJ berhasil disimpan untuk Ekspor PDF.');
         }
 
         // =========================================================================
@@ -1848,6 +1919,7 @@
 
         // Inisialisasi awal
         syncLogoTheme();
+        initSignatureCanvas();
         renderRandomMorningDua();
         renderSection('dashboard');
         loadFromSupabase();
